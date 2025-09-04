@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bima ♡ Nisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --neon: #ff00c8;
+    --draw-duration: 4s;
+  }
+  body {
+    margin: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  svg {
+    width: min(90vmin, 800px);
+    height: auto;
+    display: block;
+  }
+  #heart {
+    fill: none;
+    stroke: var(--neon);
+    stroke-width: 18;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter:
+      drop-shadow(0 0 4px var(--neon))
+      drop-shadow(0 0 12px var(--neon))
+      drop-shadow(0 0 26px var(--neon));
+    stroke-dasharray: var(--path-length);
+    stroke-dashoffset: var(--path-length);
+    animation: draw var(--draw-duration) ease-in-out forwards,
+               pulse 2.5s ease-in-out calc(var(--draw-duration)) infinite alternate;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pulse {
+    from { filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 12px var(--neon)); }
+    to   { filter: drop-shadow(0 0 8px var(--neon)) drop-shadow(0 0 28px var(--neon)); }
+  }
+
+  text {
+    font-family: "Great Vibes", cursive;
+    font-size: 52px;
+    fill: var(--neon);
+    text-anchor: middle;
+    dominant-baseline: middle;
+    text-shadow:
+      0 0 3px var(--neon),
+      0 0 8px var(--neon),
+      0 0 18px var(--neon),
+      0 0 36px var(--neon);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 600 600">
+    <path id="heart"
+      d="M300,90
+         C300,20 500,20 500,170
+         C500,310 370,370 300,520
+         C230,370 100,310 100,170
+         C100,20 300,20 300,90" />
+    <!-- text di tengah love -->
+    <text id="typeTarget" x="50%" y="45%"></text>
+  </svg>
+
+<script>
+  // Panjang path untuk animasi garis love
+  const heart = document.getElementById('heart');
+  const length = heart.getTotalLength();
+  document.documentElement.style.setProperty('--path-length', length);
+
+  // Typewriter untuk teks tanpa caret
+  const target = document.getElementById('typeTarget');
+  const text   = 'Bima ♡ Nisa';
+  const delay  = 120;
+
+  function typeWriter(str, el, i=0){
+    if (i===0){ el.style.opacity = "1"; }
+    if (i <= str.length){
+      el.textContent = str.slice(0,i);
+      setTimeout(()=>typeWriter(str,el,i+1), delay);
+    }
+  }
+  setTimeout(()=>typeWriter(text,target), 4200);
+</script>
+</body>
+</html>
